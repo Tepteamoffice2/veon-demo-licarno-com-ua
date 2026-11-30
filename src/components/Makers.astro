@@ -1,0 +1,37 @@
+---
+// Vyrobnyky: names as typography (no logo files and no rights to the marks) — C-013.
+import Section from "./Section.astro";
+import { makers } from "../data/licarno";
+---
+<Section id="vyrobnyky" class="makers">
+  <div class="container makers__in">
+    <h2 class="makers__title">Виробники в нашому каталозі</h2>
+    <ul class="makers__list">
+      {makers.map((m) => <li>{m}</li>)}
+    </ul>
+    <p class="makers__note">Серед них — виробники з Туреччини, Сербії та Китаю.</p>
+  </div>
+</Section>
+
+<style>
+  .makers { padding-bottom: var(--section-y); }
+  .makers__in { border-top: 1px solid var(--color-hairline); padding-top: var(--s-6); }
+  .makers__title { font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.01em; }
+  .makers__list { display: flex; flex-wrap: wrap; align-items: center; margin-top: var(--s-4); row-gap: var(--s-2); }
+  .makers__list li {
+    font-family: var(--font-display); font-weight: 500; font-size: var(--fs-maker); line-height: 1.15; letter-spacing: -.01em;
+    display: inline-flex; align-items: center; white-space: nowrap;
+  }
+  /* separator belongs to the previous name (nowrap li), so a line never starts with it */
+  .makers__list li:not(:last-child)::after {
+    content: ""; display: inline-block; width: var(--line); height: .8em; background: var(--color-accent);
+    margin-inline: clamp(12px, 2vw, 28px);
+  }
+  .makers__note { margin-top: var(--s-3); color: var(--color-muted); }
+  @media (min-width: 1024px) {
+    .makers__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--gap); }
+    .makers__title { grid-column: 1 / span 6; }
+    .makers__list { grid-column: 1 / -1; margin-top: var(--s-6); }
+    .makers__note { grid-column: 1 / span 6; }
+  }
+</style>

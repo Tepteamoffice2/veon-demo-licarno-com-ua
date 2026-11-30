@@ -1,0 +1,91 @@
+---
+import Section from "./Section.astro";
+import { mainPhone } from "../data/licarno";
+interface Props { h1: string; }
+const { h1 } = Astro.props;
+// keep "рентген-кабінету" and "клінік —" unbroken; text content of the H1 stays exactly the concept H1
+const h1html = h1
+  .replace("рентген-кабінету", "<span class=\"nowrap\">рентген-кабінету</span>")
+  .replace("клінік —", "<span class=\"keep\">клінік —</span>");
+const facts = ["Безкоштовна доставка по Україні", "Лізинг і оплата частинами", "Сервісна служба з окремим телефоном"];
+---
+<Section id="hero" rec="R-001,R-002" class="hero">
+  <div class="container hero__in">
+    <div class="lline" aria-hidden="true"><span class="lline__v"></span><span class="lline__c"></span><span class="lline__h"></span></div>
+    <h1 class="hero__title" set:html={h1html} />
+    <div class="hero__grid">
+      <div class="hero__lead">
+        <p class="hero__sub">Підбираємо, готуємо комерційну пропозицію, доставляємо і&nbsp;обслуговуємо. Ціни — на&nbsp;сайті.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#zapyt" data-rec="R-002">Отримати комерційну пропозицію</a>
+          <a class="btn btn--secondary" href={mainPhone.href} data-rec="R-002">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7.2 3.5h-2a1.7 1.7 0 0 0-1.7 1.8C4 13.3 10.7 20 18.7 20.5a1.7 1.7 0 0 0 1.8-1.7v-2l-4-1.6-2 2a12.4 12.4 0 0 1-5.7-5.7l2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+            Подзвонити
+          </a>
+        </div>
+      </div>
+      <ul class="hero__facts" aria-label="Умови">
+        {facts.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .hero__in {
+    position: relative;
+    padding: var(--s-6) 0 var(--s-6) clamp(24px, 4.4vw, 64px);
+  }
+  /* The logo's L at page scale: vertical stroke, 14px turn, horizontal stroke = top wall of the plan below */
+  .lline { position: absolute; inset: 0; pointer-events: none; }
+  .lline span { position: absolute; display: block; }
+  .lline__v { left: 0; top: 0; bottom: var(--line-corner); width: var(--line); background: var(--color-accent); transform-origin: top; }
+  .lline__c {
+    left: 0; bottom: 0; width: var(--line-corner); height: var(--line-corner);
+    border-left: var(--line) solid var(--color-accent); border-bottom: var(--line) solid var(--color-accent);
+    border-bottom-left-radius: var(--line-corner);
+  }
+  .lline__h { left: var(--line-corner); right: 0; bottom: 0; height: var(--line); background: var(--color-accent); transform-origin: left; }
+
+  .hero__title {
+    font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -.02em; font-weight: 500;
+    max-width: 15.5em;
+  }
+  .hero__grid { display: grid; gap: var(--s-4); margin-top: var(--s-4); }
+  .hero__sub { font-size: var(--fs-lead); line-height: 1.5; max-width: 34em; color: var(--color-text); }
+  .hero__cta { display: grid; gap: 12px; margin-top: var(--s-3); }
+  .hero__facts { display: grid; gap: 12px; align-content: start; }
+  .hero__facts li {
+    position: relative; padding-left: 28px; font-weight: 500; font-size: 1rem; line-height: 1.4;
+  }
+  .hero__facts li::before { /* small L corner, 12px */
+    content: ""; position: absolute; left: 0; top: .2em; width: 12px; height: 12px;
+    border-left: var(--line) solid var(--color-accent); border-bottom: var(--line) solid var(--color-accent);
+    border-bottom-left-radius: 6px;
+  }
+
+  @media (min-width: 640px) {
+    .hero__cta { display: flex; flex-wrap: wrap; }
+  }
+  @media (min-width: 1024px) {
+    .hero__in {
+      min-height: clamp(560px, calc(100svh - var(--bar-h) - 136px), 720px);
+      display: flex; flex-direction: column; justify-content: center;
+      padding-block: var(--s-8) var(--s-8);
+    }
+    .hero__grid { grid-template-columns: repeat(12, 1fr); gap: var(--gap); margin-top: var(--s-6); }
+    .hero__lead { grid-column: 1 / span 6; }
+    .hero__facts { grid-column: 8 / span 5; gap: var(--s-2); padding-top: 8px; }
+    .hero__facts li { font-size: 1.0625rem; }
+  }
+
+  /* Motion 1: the L draws once on load. H1 and buttons are never hidden (LCP is not delayed). */
+  @keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  .lline__v { animation: draw-y var(--l-dur, 450ms) var(--ease-out) both; }
+  .lline__c { animation: appear 120ms linear both; animation-delay: var(--l-dur, 450ms); }
+  .lline__h { animation: draw-x var(--l-dur, 450ms) var(--ease-out) both; animation-delay: calc(var(--l-dur, 450ms) + 60ms); }
+  @media (max-width: 767.98px) { .lline { --l-dur: 300ms; } }
+  @media (prefers-reduced-motion: reduce) { .lline span { animation: none; } }
+</style>

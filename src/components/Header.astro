@@ -1,0 +1,164 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, mainPhone, salesPhones, servicePhone, salesEmail, salesMailto, NOTE_SECTION } from "../data/licarno";
+---
+<header class="site-header" data-rec="R-002,R-003,G-R003,S-R007">
+  <div class="container bar">
+    <a class="brand" href="#top" aria-label="Licarno — на початок сторінки"><Logo title="Licarno" /></a>
+
+    <nav class="nav" aria-label="Головне меню">
+      <ul class="nav__list">
+        <li><FutureLink note={NOTE_SECTION} class="nav__link">Каталог</FutureLink></li>
+        {nav.map((item) => <li><a class="nav__link" href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="phone nums" href={mainPhone.href}>{mainPhone.label}</a>
+      <a class="btn btn--primary btn--small cta" href="#zapyt">Запит КП</a>
+      <div class="lang">
+        <span class="lang__item is-current" aria-current="true" lang="uk">UA</span>
+        <span class="lang__sep" aria-hidden="true">/</span>
+        <FutureLink note={NOTE_SECTION} class="lang__item" label="Російська версія сайту"><span lang="ru">RU</span></FutureLink>
+      </div>
+      <a class="icon-btn icon-btn--phone" href={mainPhone.href} aria-label="Подзвонити у відділ продажу">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7.2 3.5h-2a1.7 1.7 0 0 0-1.7 1.8C4 13.3 10.7 20 18.7 20.5a1.7 1.7 0 0 0 1.8-1.7v-2l-4-1.6-2 2a12.4 12.4 0 0 1-5.7-5.7l2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+      </a>
+      <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню">
+        <span class="burger__lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+    <div class="menu__top container">
+      <a class="brand" href="#top" aria-label="Licarno — на початок сторінки" data-close><Logo title="Licarno" /></a>
+      <button class="icon-btn menu__close" type="button" aria-label="Закрити меню" data-close>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" /></svg>
+      </button>
+    </div>
+    <div class="menu__body container">
+      <ul class="menu__list">
+        <li><FutureLink note={NOTE_SECTION} class="menu__link">Каталог</FutureLink></li>
+        {nav.map((item) => <li><a class="menu__link" href={item.href} data-close>{item.label}</a></li>)}
+        <li><a class="menu__link" href="#zapyt" data-close>Запит КП</a></li>
+      </ul>
+      <div class="menu__contacts">
+        <div>
+          <p class="menu__role">Відділ продажу</p>
+          <ul>{salesPhones.map((p) => <li><a class="menu__tel nums" href={p.href}>{p.label}</a></li>)}</ul>
+          <a class="menu__mail" href={salesMailto}>{salesEmail}</a>
+        </div>
+        <div data-rec="R-015">
+          <p class="menu__role">Сервісна служба</p>
+          <a class="menu__tel nums" href={servicePhone.href}>{servicePhone.label}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-bg); border-bottom: 1px solid var(--color-hairline);
+  }
+  .bar { display: flex; align-items: center; gap: var(--s-3); height: var(--bar-h); }
+  .brand { display: block; height: 36px; flex: none; border-radius: var(--radius); }
+  .brand :global(.logo) { height: 36px; }
+
+  .nav { display: none; }
+  .nav__list { display: flex; gap: var(--s-3); align-items: center; }
+  .nav__link, .nav :global(.nav__link) {
+    font-size: .9375rem; font-weight: 500; text-decoration: none; color: var(--color-text);
+    padding: 12px 0; position: relative; display: inline-flex;
+  }
+  a.nav__link::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: var(--color-accent);
+    transform: scaleX(0); transform-origin: left; transition: transform 180ms var(--ease-out);
+  }
+  a.nav__link:hover::after { transform: scaleX(1); }
+  .nav :global(.future-link.nav__link) { color: var(--color-muted); }
+
+  .actions { margin-left: auto; display: flex; align-items: center; gap: var(--s-2); }
+  .phone { display: none; font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; padding: 12px 0; }
+  .phone:hover { color: var(--color-accent-ink); }
+  .cta { display: none; }
+  .lang { display: none; align-items: center; gap: 4px; font-size: .875rem; font-weight: 500; }
+  .lang__item { padding: 12px 4px; }
+  .is-current { color: var(--color-text); }
+  .lang :global(.future-link) { color: var(--color-muted); }
+  .lang__sep { color: var(--color-muted); }
+
+  .icon-btn {
+    width: 44px; height: 44px; display: inline-grid; place-items: center; flex: none;
+    border: 1.5px solid var(--color-text); border-radius: var(--radius-l); background: var(--color-bg);
+    color: var(--color-text); cursor: pointer; padding: 0; text-decoration: none;
+    transition: background-color 180ms var(--ease-out), transform 120ms var(--ease-out);
+  }
+  .icon-btn:hover { background: var(--color-surface); }
+  .icon-btn:active { transform: scale(.96); }
+  .burger__lines { display: grid; gap: 8px; width: 20px; }
+  .burger__lines span { display: block; height: 2px; background: currentColor; }
+
+  @media (min-width: 560px) { .cta { display: inline-flex; } }
+  @media (min-width: 1200px) {
+    .nav { display: block; margin-left: var(--s-4); }
+    .phone, .lang { display: inline-flex; }
+    .actions { gap: var(--s-3); }
+    .icon-btn--phone, .burger { display: none; }
+  }
+  @media (min-width: 1200px) and (max-width: 1299.98px) { .nav__list { gap: var(--s-2); } .nav { margin-left: var(--s-2); } }
+
+  /* full-screen menu (≤1199) */
+  .menu { position: fixed; inset: 0; z-index: 60; background: var(--color-bg); overflow-y: auto; }
+  .menu[hidden] { display: none; }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; height: var(--bar-h); border-bottom: 1px solid var(--color-hairline); }
+  .menu__body { padding-block: var(--s-3) var(--s-6); }
+  .menu__list { border-left: var(--line) solid var(--color-accent); border-bottom: var(--line) solid var(--color-accent); border-bottom-left-radius: var(--line-corner); }
+  .menu__list li + li { border-top: 1px solid var(--color-hairline); }
+  .menu__link, .menu__list :global(.menu__link) {
+    display: flex; align-items: center; min-height: 56px; padding: 8px var(--s-3);
+    font-family: var(--font-display); font-weight: 500; font-size: 1.75rem; line-height: 1.15; text-decoration: none; color: var(--color-text);
+  }
+  .menu__list :global(.future-link.menu__link) { color: var(--color-muted); }
+  .menu__list :global(.future-link .future-link__note) { left: auto; right: 0; top: 50%; transform: translateY(-50%); }
+  .menu__contacts { display: grid; gap: var(--s-3); margin-top: var(--s-4); padding-left: var(--s-3); }
+  .menu__role { font-size: var(--fs-small); color: var(--color-muted); margin-bottom: 4px; }
+  .menu__tel { display: inline-flex; min-height: 44px; align-items: center; font-family: var(--font-display); font-size: 1.375rem; font-weight: 500; text-decoration: none; }
+  .menu__mail { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-accent-ink); font-weight: 500; }
+  :global(html.menu-open) { overflow: hidden; }
+</style>
+
+<script>
+  const menu = document.getElementById("mobile-menu");
+  const burger = document.querySelector<HTMLButtonElement>(".burger");
+  if (menu && burger) {
+    const focusables = () => [...menu.querySelectorAll<HTMLElement>("a[href], button, [tabindex='0']")];
+    const close = (restore = true) => {
+      menu.hidden = true;
+      burger.setAttribute("aria-expanded", "false");
+      document.documentElement.classList.remove("menu-open");
+      if (restore) burger.focus();
+    };
+    const open = () => {
+      menu.hidden = false;
+      burger.setAttribute("aria-expanded", "true");
+      document.documentElement.classList.add("menu-open");
+      focusables()[1]?.focus();
+    };
+    burger.addEventListener("click", open);
+    menu.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", () => close(el.tagName === "BUTTON")));
+    menu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { close(); return; }
+      if (e.key !== "Tab") return;
+      const f = focusables();
+      const first = f[0], last = f[f.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    window.matchMedia("(min-width: 1200px)").addEventListener("change", (m) => { if (m.matches && !menu.hidden) close(false); });
+  }
+</script>

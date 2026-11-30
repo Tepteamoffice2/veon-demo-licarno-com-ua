@@ -1,0 +1,36 @@
+---
+// Self-hosted fonts (SIL OFL 1.1) from @fontsource packages: cyrillic + latin (+ latin-ext only for ₴, loaded on demand
+// by unicode-range). Preload only the display face used by H1 (Ukrainian text → cyrillic subset).
+import geoCyr from "@fontsource-variable/geologica/files/geologica-cyrillic-wght-normal.woff2?url";
+import geoLat from "@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2?url";
+import geoLatExt from "@fontsource-variable/geologica/files/geologica-latin-ext-wght-normal.woff2?url";
+import plexCyr400 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-400-normal.woff2?url";
+import plexCyr500 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-500-normal.woff2?url";
+import plexCyr600 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-600-normal.woff2?url";
+import plexLat400 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
+import plexLat500 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2?url";
+import plexLat600 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url";
+import plexExt400 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-ext-400-normal.woff2?url";
+import plexExt600 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-ext-600-normal.woff2?url";
+
+const CYR = "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116";
+const LAT = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+const EXT = "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+A720-A7FF";
+
+const geo = (url: string, range: string) =>
+  `@font-face{font-family:"Geologica Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${url}) format("woff2-variations");unicode-range:${range}}`;
+const plex = (url: string, weight: number, range: string) =>
+  `@font-face{font-family:"IBM Plex Sans";font-style:normal;font-display:swap;font-weight:${weight};src:url(${url}) format("woff2");unicode-range:${range}}`;
+
+const css = [
+  geo(geoCyr, CYR), geo(geoLat, LAT), geo(geoLatExt, EXT),
+  plex(plexCyr400, 400, CYR), plex(plexCyr500, 500, CYR), plex(plexCyr600, 600, CYR),
+  plex(plexLat400, 400, LAT), plex(plexLat500, 500, LAT), plex(plexLat600, 600, LAT),
+  plex(plexExt400, 400, EXT), plex(plexExt600, 600, EXT), plex(plexExt600, 500, EXT),
+  // metric fallbacks: keep line breaks close while the web fonts load (CLS)
+  `@font-face{font-family:"Geologica Fallback";src:local("Arial");size-adjust:108%;ascent-override:88%;descent-override:22%;line-gap-override:0%}`,
+  `@font-face{font-family:"IBM Plex Sans Fallback";src:local("Arial");size-adjust:101%;ascent-override:101%;descent-override:27%;line-gap-override:0%}`,
+].join("");
+---
+<link rel="preload" href={geoCyr} as="font" type="font/woff2" crossorigin />
+<Fragment set:html={`<style>${css}</style>`} />

@@ -1,0 +1,21 @@
+---
+// Licarno logo: vector redraw of content/client-images/logo-lekarno-removebg-preview.png
+// (one line L that crosses itself + "icarno", #F86F0A). Geometry traced from the PNG at 1:1 scale.
+interface Props { class?: string; title?: string; }
+const { class: cls, title = "Licarno" } = Astro.props;
+---
+<svg class:list={["logo", cls]} viewBox="19 12 244 115" width="244" height="115" role="img" aria-label={title} focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round">
+    <path d="M22.6 25.6V94A7.5 7.5 0 0 0 30.1 101.6H86.4A10.25 10.25 0 0 1 86.4 122.1H50A7.5 7.5 0 0 1 42.5 114.6V25.6A9.95 9.95 0 0 0 22.6 25.6Z" />
+    <path d="M110.6 99V125" />
+    <path d="M143.4 102.1H130.4A5.6 5.6 0 0 0 124.8 107.7V116.5A5.6 5.6 0 0 0 130.4 122.1H143.4" />
+    <path d="M153 102.1H165.4A5.6 5.6 0 0 1 171 107.7V125M171 112.6H159.75A4.75 4.75 0 0 0 159.75 122.1H171" />
+    <path d="M185.1 125V107.7A5.6 5.6 0 0 1 190.7 102.1H195.6" />
+    <path d="M207.2 125V106.1A4 4 0 0 1 211.2 102.1H218.2A6 6 0 0 1 224.2 108.1V125" />
+    <rect x="239.2" y="102.1" width="19.2" height="20" rx="6.5" />
+  </g>
+  <rect x="107.8" y="90" width="5.6" height="5.6" fill="currentColor" />
+</svg>
+<style>
+  .logo { width: auto; height: 100%; color: var(--color-accent); }
+</style>

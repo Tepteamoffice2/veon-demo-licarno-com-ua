@@ -1,0 +1,59 @@
+/* Hallmark · shape: custom-plan · genre: modern-minimal · theme: custom · job: buy · idea: "план лікарні: лінія логотипа L креслить відділення, кожне — розділ каталогу з цінами" · vibe: "креслення, ясні ціни, одна помаранчева лінія" · paper: #FFFFFF · accent: #F86F0A · display: Geologica · body: IBM Plex Sans · hero: H1 всередині збільшеного кута L, горизонталь L стає стіною плану · nav: sticky bar, anchors + Запит КП + phone · footer: light contacts by role · imagery: client product cut-outs in price cards + brand line · signature: план відділень, накреслений лінією логотипа · axes: light/geometric-sans/chromatic-orange · posture: committed · surface: absolute (paper #FFFFFF, concept 5.1) · contrast: pass · fold: pass · v2.0.0
+ * Source: design/concept.md §5.1–5.4, §8.6–8.7. */
+/* Hallmark · waive 7b · paper: #FFFFFF is fixed in the stamp and in concept 5.1 · the client product cut-outs are shot on white paper, a tinted paper would frame every product photo in a visible grey box */
+/* Hallmark · waive 59 · hero and napryamy touch at the L line · the horizontal stroke of the hero L line is the top wall of the plan of rooms, so the hero and the plan are one drawing with no gap */
+/* Client design tokens — only from design/concept.md (veon-concept colors, fonts). */
+:root {
+  /* colour roles (concept 5.2) */
+  --color-bg: #FFFFFF;
+  --color-surface: #EEF1F2;
+  --color-text: #16191C;
+  --color-muted: #4F575E;
+  --color-accent: #F86F0A;
+  --color-accent-ink: #B34700;
+  --color-border-ui: #7C858C;
+  --color-on-dark-muted: #A9B1B7;
+  --color-hairline: #D5DBDE;
+  --color-on-dark: #FFFFFF;
+
+  /* type (concept 5.3) */
+  --font-display: "Geologica Variable", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, sans-serif;
+  --fs-h1: clamp(2.25rem, 1.05rem + 4.9vw, 4.75rem);      /* 36 → 76 */
+  --fs-h2: clamp(1.875rem, 1.2rem + 2.4vw, 3rem);         /* 30 → 48 */
+  --fs-price-xl: clamp(2.75rem, 2rem + 2.6vw, 4rem);      /* 44 → 64 */
+  --fs-statement: clamp(1.5rem, 1.2rem + 1vw, 2rem);      /* 24 → 32 */
+  --fs-h3: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);         /* 20 → 24 */
+  --fs-maker: clamp(1.5rem, 1rem + 1.9vw, 2.5rem);        /* 24 → 40 */
+  --fs-lead: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);    /* 17 → 19 */
+  --fs-body: 1.0625rem;                                   /* 17 */
+  --fs-small: .875rem;                                    /* 14 */
+
+  /* grid and rhythm (concept 5.4): step 8 */
+  --container: 1280px;
+  --gutter-x: clamp(20px, 5vw, 80px);
+  --gap: clamp(16px, 1rem + .5vw, 24px);
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-6: 48px; --s-8: 64px; --s-12: 96px; --s-16: 128px;
+  --section-y: clamp(72px, 40px + 6vw, 128px);
+
+  /* shape: signature "corner L" — three corners 2px, bottom-left 14px */
+  --radius: 2px;
+  --radius-l: 2px 2px 2px 14px;
+  --line: 2px;
+  --line-corner: 14px;
+
+  /* header */
+  --header-h: 88px; /* scroll offset: header 64/72 + 24 */
+  --bar-h: 72px;
+
+  /* motion (concept 5.10) */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --space: var(--gutter-x);
+}
+@media (min-width: 1024px) {
+  :root { --bar-h: 72px; --header-h: 96px; }
+}
+@media (max-width: 1023.98px) {
+  :root { --bar-h: 64px; }
+}

@@ -1,0 +1,78 @@
+---
+// Kontakty + footer: contacts by role, future pages (FutureLink), confirmed socials only.
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Logo from "./Logo.astro";
+import { salesPhones, servicePhone, salesEmail, salesMailto, infoEmail, socials, footerPages, NOTE_SECTION } from "../data/licarno";
+---
+<footer class="site-footer">
+  <Section id="kontakty" class="contacts">
+    <div class="container">
+      <h2 class="contacts__title">Контакти</h2>
+      <div class="contacts__grid">
+        <div class="contact">
+          <p class="contact__role">Відділ продажу</p>
+          <ul>{salesPhones.map((p) => <li><a class="contact__tel nums" href={p.href}>{p.label}</a></li>)}</ul>
+          <a class="contact__mail" href={salesMailto}>{salesEmail}</a>
+        </div>
+        <div class="contact" data-rec="R-015">
+          <p class="contact__role">Сервісна служба</p>
+          <a class="contact__tel nums" href={servicePhone.href}>{servicePhone.label}</a>
+          <p class="contact__note">Для тих, хто вже купив обладнання</p>
+        </div>
+        <div class="contact">
+          <p class="contact__role">Загальна пошта</p>
+          <a class="contact__mail" href={`mailto:${infoEmail}`}>{infoEmail}</a>
+          <p class="contact__role contact__role--gap">Соцмережі</p>
+          <ul class="contact__socials">
+            {socials.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </Section>
+  <div class="container footer__bottom">
+    <a class="footer__brand" href="#top" aria-label="Licarno — на початок сторінки"><Logo title="Licarno" /></a>
+    <nav aria-label="Розділи сайту">
+      <ul class="footer__nav">
+        {footerPages.map((p) => <li><FutureLink note={NOTE_SECTION} class="footer__link">{p}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <p class="footer__copy">© Licarno</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-surface); padding-bottom: var(--footer-pad, 0px); }
+  .contacts { padding-block: var(--section-y) var(--s-8); }
+  .contacts__title { font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.01em; }
+  .contacts__grid { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+  .contact { border-top: var(--line) solid var(--color-accent); padding-top: var(--s-2); }
+  .contact__role { font-size: var(--fs-small); font-weight: 600; color: var(--color-muted); margin-bottom: var(--s-1); }
+  .contact__role--gap { margin-top: var(--s-3); }
+  .contact__tel {
+    display: inline-flex; min-height: 44px; align-items: center;
+    font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; text-decoration: none; white-space: nowrap;
+  }
+  .contact__tel:hover { color: var(--color-accent-ink); }
+  .contact__mail, .contact__socials a {
+    display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; color: var(--color-accent-ink);
+    text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+  }
+  .contact__mail:hover, .contact__socials a:hover { text-decoration-thickness: 2.5px; }
+  .contact__note { font-size: var(--fs-small); color: var(--color-muted); }
+  .contact__socials { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); }
+
+  .footer__bottom { display: grid; gap: var(--s-3); padding-block: var(--s-4) var(--s-6); border-top: 1px solid var(--color-hairline); }
+  .footer__brand { display: block; height: 32px; justify-self: start; }
+  .footer__brand :global(.logo) { height: 32px; }
+  .footer__nav { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); }
+  .footer__nav :global(.footer__link) { min-height: 40px; font-size: var(--fs-small); color: var(--color-muted); }
+  .footer__copy { font-size: var(--fs-small); color: var(--color-muted); }
+
+  @media (max-width: 767.98px) { .site-footer { --footer-pad: 72px; } }
+  @media (min-width: 768px) { .contacts__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } }
+  @media (min-width: 1024px) {
+    .footer__bottom { grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-6); }
+  }
+</style>

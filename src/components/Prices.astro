@@ -1,0 +1,111 @@
+---
+// Obladnannya: four models with prices (W-F002) — one large graphite card + three light ones.
+import { Image } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { products, NOTE_SECTION } from "../data/licarno";
+const [feature, ...rest] = products;
+const price = (p: string) => p.replace(/ /g, " ");
+---
+<Section id="obladnannya" rec="R-007" class="prices">
+  <div class="container">
+    <div class="prices__head">
+      <h2 class="prices__title">Ціни — відкрито, ще до дзвінка</h2>
+      <p class="prices__note">Моделі з каталогу з цінами в гривнях. Комерційну пропозицію під ваш заклад готує відділ продажу.</p>
+    </div>
+
+    <div class="prices__grid">
+      {feature && (
+        <article class="pcard pcard--feature on-dark">
+          <div class="pcard__media pcard__media--feature">
+            <Image src={feature.image} alt={feature.alt} widths={[320, 480, 610]} sizes="(min-width: 1024px) 420px, (min-width: 640px) 60vw, 80vw" format="webp" quality={82} loading="lazy" decoding="async" class="pcard__img" />
+          </div>
+          <div class="pcard__body">
+            <p class="pcard__room">{feature.room}</p>
+            <p class="pcard__cat">{feature.category}</p>
+            <h3 class="pcard__model">{feature.model}</h3>
+            <p class="pcard__price pcard__price--xl nums">{price(feature.price)}&nbsp;<span class="pcard__cur">₴</span></p>
+            <div class="pcard__actions">
+              <a class="btn btn--primary" href="#zapyt" data-rec="R-007">Запитати КП</a>
+              <FutureLink note={NOTE_SECTION} class="btn btn--on-dark" label={`Детальніше про ${feature.model}`}>Детальніше</FutureLink>
+            </div>
+          </div>
+        </article>
+      )}
+      <div class="prices__list">
+        {rest.map((p) => (
+          <article class="pcard pcard--row">
+            <div class="pcard__media">
+              <Image src={p.image} alt={p.alt} widths={[200, 320, 400]} sizes="(min-width: 640px) 184px, 36vw" format="webp" quality={82} loading="lazy" decoding="async" class="pcard__img" />
+            </div>
+            <div class="pcard__body">
+              <p class="pcard__room">{p.room}</p>
+              <p class="pcard__cat">{p.category}</p>
+              <h3 class="pcard__model">{p.model}</h3>
+              <p class="pcard__price nums">{price(p.price)}&nbsp;<span class="pcard__cur">₴</span></p>
+              <div class="pcard__actions">
+                <a class="btn btn--secondary btn--small" href="#zapyt" data-rec="R-007">Запитати КП</a>
+                <FutureLink note={NOTE_SECTION} class="pcard__more" label={`Детальніше про ${p.model}`}>Детальніше</FutureLink>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .prices { padding-bottom: var(--section-y); }
+  .prices__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+  .prices__title { font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.01em; }
+  .prices__note { color: var(--color-muted); max-width: 40em; }
+
+  .prices__grid { display: grid; gap: var(--gap); }
+  .prices__list { display: grid; gap: var(--gap); }
+
+  .pcard { position: relative; min-width: 0; }
+  .pcard__media {
+    background: var(--color-bg); border-radius: var(--radius-l); overflow: hidden;
+    aspect-ratio: 1; position: relative;
+  }
+  .pcard__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 4%; }
+  .pcard__body { display: flex; flex-direction: column; min-width: 0; }
+  .pcard__room { font-size: var(--fs-small); font-weight: 600; color: var(--color-accent-ink); }
+  .pcard__cat { font-size: .9375rem; color: var(--color-muted); margin-top: 4px; }
+  .pcard__model { font-size: var(--fs-h3); line-height: 1.2; margin-top: var(--s-2); }
+  .pcard__price { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: 1.1; margin-top: var(--s-1); }
+  .pcard__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px var(--s-3); margin-top: var(--s-3); }
+
+  /* large graphite card: Maccura F560 */
+  .pcard--feature { background: var(--color-text); color: var(--color-on-dark); padding: var(--s-3); display: grid; gap: var(--s-4); border-radius: var(--radius); }
+  .pcard--feature .pcard__media--feature { aspect-ratio: 4 / 3; }
+  .pcard--feature .pcard__media--feature .pcard__img { padding: 4% 8%; }
+  .pcard--feature .pcard__room { color: var(--color-accent); }
+  .pcard--feature .pcard__cat { color: var(--color-on-dark-muted); }
+  .pcard--feature .pcard__model { font-size: var(--fs-statement); }
+  .pcard__price--xl { font-size: var(--fs-price-xl); color: var(--color-accent); letter-spacing: -.02em; margin-top: var(--s-1); }
+  .pcard__cur { font-size: .6em; font-weight: 500; }
+
+  /* light cards */
+  .pcard--row { background: var(--color-surface); padding: var(--s-2); display: grid; grid-template-columns: minmax(104px, 36%) 1fr; gap: var(--s-2); align-items: start; border-radius: var(--radius); }
+  .pcard--row .pcard__price { color: var(--color-text); }
+  .pcard :global(.pcard__more) {
+    min-height: 44px; font-weight: 600; font-size: .9375rem; color: var(--color-accent-ink);
+    text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+  }
+
+  @media (min-width: 640px) {
+    .pcard--row { grid-template-columns: 184px 1fr; padding: var(--s-3); gap: var(--s-3); }
+    .pcard--feature { padding: var(--s-4); }
+  }
+  @media (min-width: 1024px) {
+    .prices__head { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: end; }
+    .prices__title { grid-column: 1 / span 7; }
+    .prices__note { grid-column: 8 / span 5; padding-bottom: 8px; }
+    .prices__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .pcard--feature { grid-column: 1 / span 6; padding: var(--s-6); align-content: start; }
+    .prices__list { grid-column: 7 / span 6; }
+    .pcard--feature .pcard__media--feature { aspect-ratio: 16 / 10; }
+  }
+</style>

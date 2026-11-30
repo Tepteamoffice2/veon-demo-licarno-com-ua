@@ -1,0 +1,13 @@
+---
+// A future page that is not built in the demo yet (menu item, button, card, footer link).
+// Renders an inactive element with a short note instead of a link: never point it to the client's current site.
+// `label` (optional) — accessible name when the visible text is not enough (e.g. «Детальніше про Maccura F560»).
+interface Props { note: string; class?: string; label?: string; rec?: string; }
+const { note, class: cls, label, rec } = Astro.props;
+---
+<span class:list={["future-link", cls]} role="link" aria-disabled="true" tabindex="0" data-rec={rec}
+  aria-label={label ? `${label} (${note})` : undefined}>
+  <slot />
+  <span class="future-link__note" aria-hidden="true">{note}</span>
+  {!label && <span class="visually-hidden">({note})</span>}
+</span>

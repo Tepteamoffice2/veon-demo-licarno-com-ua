@@ -1,0 +1,38 @@
+---
+// Mobile sticky action bar (R-003): appears after the hero leaves the viewport. Without JS it is simply shown.
+import { mainPhone } from "../data/licarno";
+---
+<div class="mbar" data-rec="R-003" data-mbar>
+  <a class="mbar__btn mbar__btn--call" href={mainPhone.href}>Подзвонити</a>
+  <a class="mbar__btn mbar__btn--kp" href="#zapyt">Запит КП</a>
+</div>
+
+<style>
+  .mbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1);
+    padding: var(--s-1) var(--gutter-x) calc(var(--s-1) + env(safe-area-inset-bottom));
+    background: var(--color-bg); border-top: 1px solid var(--color-hairline);
+    transition: transform 250ms var(--ease-out);
+  }
+  .mbar__btn {
+    display: flex; align-items: center; justify-content: center; min-height: 48px;
+    font-weight: 600; font-size: 1rem; text-decoration: none; border-radius: var(--radius-l);
+    border: 1.5px solid var(--color-text); transition: transform 120ms var(--ease-out);
+  }
+  .mbar__btn:active { transform: scale(.98); }
+  .mbar__btn--kp { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-text); }
+  :global(.js) .mbar:not(.is-shown) { transform: translateY(110%); }
+  :global(html.menu-open) .mbar { visibility: hidden; }
+  @media (min-width: 768px) { .mbar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .mbar { transition: none; } .mbar__btn:active { transform: none; } }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-mbar]");
+  const hero = document.getElementById("hero");
+  if (bar && hero && "IntersectionObserver" in window) {
+    bar.inert = true;
+    new IntersectionObserver(([e]) => { if (!e) return; bar.classList.toggle("is-shown", !e.isIntersecting); bar.inert = e.isIntersecting; }).observe(hero);
+  } else bar?.classList.add("is-shown");
+</script>

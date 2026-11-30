@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Plan from "../components/Plan.astro";
+import Prices from "../components/Prices.astro";
+import Makers from "../components/Makers.astro";
+import Terms from "../components/Terms.astro";
+import Request from "../components/Request.astro";
+import Advice from "../components/Advice.astro";
+import Contacts from "../components/Contacts.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { salesEmail, servicePhone, mainPhone } from "../data/licarno";
+
+// veon-concept (design/concept.md): h1 and sections order
+const H1 = "Медичне обладнання для лікарень і клінік — від рентген-кабінету до пологової зали";
+const title = "Медичне обладнання для лікарень і клінік з цінами | Licarno";
+const description = "Обладнання для лікарень і клінік: рентген, УЗД, лабораторія, реанімація, хірургія. Ціни на сайті, безкоштовна доставка по Україні, лізинг, сервіс.";
+const tel = (href: string) => href.replace("tel:", "");
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Licarno",
+  contactPoint: [
+    { "@type": "ContactPoint", contactType: "sales", telephone: tel(mainPhone.href), email: salesEmail, areaServed: "UA", availableLanguage: ["uk", "ru"] },
+    { "@type": "ContactPoint", contactType: "technical support", telephone: tel(servicePhone.href), areaServed: "UA" },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} rec="R-004,R-012,R-013,R-014">
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(jsonLd)} /></Fragment>
+  <Header slot="header" />
+  <Hero h1={H1} />
+  <Plan />
+  <Prices />
+  <Makers />
+  <Terms />
+  <Request />
+  <Advice />
+  <Fragment slot="footer">
+    <Contacts />
+    <MobileBar />
+  </Fragment>
+</Base>

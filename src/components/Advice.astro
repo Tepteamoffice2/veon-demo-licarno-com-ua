@@ -1,0 +1,51 @@
+---
+// Porady: three articles (C-015) as lines with a long arrow, no dates (R-009).
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { articles, NOTE_SECTION } from "../data/licarno";
+---
+<Section id="porady" rec="R-009" class="advice">
+  <div class="container">
+    <h2 class="advice__title">Поради з вибору обладнання</h2>
+    <ul class="advice__list">
+      {articles.map((a) => (
+        <li class="article">
+          <h3 class="article__title">{a}</h3>
+          <FutureLink note={NOTE_SECTION} class="article__link" label={`Читати статтю «${a}»`}>
+            <span class="article__arrow" aria-hidden="true"><span class="article__shaft"></span><svg viewBox="0 0 12 12" width="12" height="12"><path d="M1 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" /></svg></span>
+          </FutureLink>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .advice { padding-block: var(--section-y); }
+  .advice__title { font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.01em; }
+  .advice__list { margin-top: var(--s-4); border-bottom: 1px solid var(--color-hairline); }
+  .article {
+    position: relative; display: grid; grid-template-columns: 1fr; gap: var(--s-2);
+    padding: var(--s-3) 0; border-top: 1px solid var(--color-hairline);
+  }
+  .article__title { font-size: var(--fs-h3); line-height: 1.25; max-width: 28em; }
+  .advice :global(.article__link) { position: static; color: var(--color-accent-ink); }
+  .advice :global(.article__link)::after { content: ""; position: absolute; inset: 0; }
+  :global(.article:has(.article__link:focus-visible)) { outline: 3px solid var(--color-text); outline-offset: 4px; }
+  .advice :global(.article__link .future-link__note) { left: auto; right: 0; top: auto; bottom: var(--s-1); transform: translateY(4px); }
+  .advice :global(.article__link:hover .future-link__note),
+  .advice :global(.article__link:focus-visible .future-link__note),
+  .advice :global(.article__link.is-tapped .future-link__note) { transform: none; }
+  .article__arrow { display: flex; align-items: center; width: 96px; color: var(--color-accent); }
+  .article__shaft { flex: 1; height: var(--line); background: currentColor; transform-origin: left; transition: transform 200ms var(--ease-out); margin-right: -8px; }
+  .article__arrow svg { transition: transform 200ms var(--ease-out); }
+  .article:hover .article__shaft { transform: scaleX(1.25); }
+  .article:hover .article__arrow svg { transform: translateX(24px); }
+  @media (min-width: 768px) {
+    .article { grid-template-columns: 1fr 200px; align-items: center; padding: var(--s-4) 0; }
+    .article__arrow { width: 160px; justify-self: end; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .article:hover .article__shaft, .article:hover .article__arrow svg { transform: none; }
+  }
+</style>

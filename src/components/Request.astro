@@ -1,0 +1,113 @@
+---
+// Zapyt: graphite section. Real channels (tel:, mailto:) are larger than the form; the form has no fake submit (FutureLink state).
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { salesPhones, salesEmail, salesMailto, NOTE_FORM } from "../data/licarno";
+---
+<Section id="zapyt" rec="R-005" class="request on-dark">
+  <div class="container request__in">
+    <div class="request__main">
+      <h2 class="request__title">Запит комерційної пропозиції</h2>
+      <p class="request__lead">Що далі: відділ продажу підготує пропозицію під ваш заклад. Кошик і реєстрація не потрібні — достатньо дзвінка або листа.</p>
+      <p class="request__role">Відділ продажу</p>
+      <ul class="request__phones">
+        {salesPhones.map((p) => <li><a class="request__tel nums" href={p.href}>{p.label}</a></li>)}
+      </ul>
+      <a class="btn btn--on-dark request__mail" href={salesMailto}>Написати на пошту</a>
+      <p class="request__email">{salesEmail}</p>
+      <p class="request__hint">Не знайшли потрібне обладнання — опишіть задачу, підберемо.</p>
+    </div>
+
+    <form class="kp-form" aria-labelledby="kp-form-title" novalidate data-demo-form>
+      <p class="kp-form__title" id="kp-form-title">Або залиште дані для запиту</p>
+      <div class="field">
+        <label for="kp-name">Ім'я</label>
+        <input id="kp-name" name="name" type="text" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="kp-phone">Телефон <span aria-hidden="true">*</span></label>
+        <input id="kp-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="kp-phone-hint" />
+        <p class="field__hint" id="kp-phone-hint">Обов'язкове поле</p>
+      </div>
+      <div class="field">
+        <label for="kp-org">Заклад</label>
+        <input id="kp-org" name="organization" type="text" autocomplete="organization" />
+      </div>
+      <div class="field">
+        <label for="kp-need">Що потрібно</label>
+        <textarea id="kp-need" name="need" rows="3" placeholder="Модель або задача"></textarea>
+      </div>
+      <div class="check">
+        <input id="kp-consent" name="consent" type="checkbox" />
+        <label for="kp-consent">Погоджуюсь на обробку персональних даних для підготовки пропозиції</label>
+      </div>
+      <FutureLink note={NOTE_FORM} class="btn btn--primary kp-form__submit">Надіслати запит</FutureLink>
+      <p class="kp-form__note">{NOTE_FORM}. Зараз — телефоном або на <a href={salesMailto}>{salesEmail}</a>.</p>
+    </form>
+  </div>
+</Section>
+
+<style>
+  .request { background: var(--color-text); color: var(--color-on-dark); padding-block: var(--section-y); }
+  .request__in { display: grid; gap: var(--s-6); }
+  .request__title { font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.01em; max-width: 12em; }
+  .request__lead { color: var(--color-on-dark-muted); margin-top: var(--s-3); max-width: 34em; }
+  .request__role { margin-top: var(--s-4); font-size: var(--fs-small); color: var(--color-on-dark-muted); }
+  .request__phones { margin-top: var(--s-1); display: grid; gap: 4px; }
+  .request__tel {
+    position: relative; display: inline-flex; min-height: 48px; align-items: center;
+    font-family: var(--font-display); font-weight: 500; font-size: var(--fs-statement); line-height: 1.1;
+    color: var(--color-on-dark); text-decoration: none;
+  }
+  @media (min-width: 400px) { .request__tel { white-space: nowrap; } }
+  .request__tel::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: var(--line); background: var(--color-accent);
+    transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out);
+  }
+  .request__tel:hover::after { transform: scaleX(1); }
+  .request__mail { margin-top: var(--s-4); }
+  .request__email { margin-top: var(--s-1); color: var(--color-on-dark-muted); font-size: var(--fs-small); }
+  .request__hint { margin-top: var(--s-3); color: var(--color-on-dark-muted); }
+
+  /* light card: the light focus ring applies inside */
+  .kp-form {
+    background: var(--color-bg); color: var(--color-text); padding: var(--s-3); border-radius: var(--radius-l);
+    display: grid; gap: var(--s-2); align-content: start;
+  }
+  .kp-form :focus-visible { outline-color: var(--color-text); }
+  .kp-form__title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; line-height: 1.2; }
+  .field { display: grid; gap: 4px; }
+  .field label { font-size: .9375rem; font-weight: 500; }
+  .field input, .field textarea {
+    width: 100%; min-height: 52px; padding: 12px var(--s-2); border: 1.5px solid var(--color-border-ui); border-radius: var(--radius);
+    background: var(--color-bg); font-size: 1rem; transition: border-color 150ms var(--ease-out);
+  }
+  .field textarea { min-height: 96px; resize: vertical; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--color-muted); }
+  .field input:hover, .field textarea:hover { border-color: var(--color-text); }
+  .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--color-text); outline-offset: 0; border-color: var(--color-text); }
+  .field__hint { font-size: var(--fs-small); color: var(--color-muted); }
+  .check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font-size: .9375rem; line-height: 1.4; }
+  .check input { width: 24px; height: 24px; margin: 0; }
+  .kp-form :global(.kp-form__submit) { justify-self: start; margin-top: var(--s-1); background: var(--color-surface); color: var(--color-muted); border-color: var(--color-border-ui); }
+  .kp-form :global(.kp-form__submit)::after { display: none; }
+  .kp-form :global(.kp-form__submit:active) { transform: none; }
+  .kp-form :global(.kp-form__submit .future-link__note) { left: 0; transform: translateY(-4px); }
+  .kp-form :global(.kp-form__submit:hover .future-link__note),
+  .kp-form :global(.kp-form__submit:focus-visible .future-link__note),
+  .kp-form :global(.kp-form__submit.is-tapped .future-link__note) { transform: none; }
+  .kp-form__note { font-size: var(--fs-small); color: var(--color-muted); }
+  .kp-form__note a { color: var(--color-accent-ink); font-weight: 600; }
+
+  @media (min-width: 640px) { .kp-form { padding: var(--s-4); } }
+  @media (min-width: 1024px) {
+    .request__in { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+    .request__main { grid-column: 1 / span 6; }
+    .kp-form { grid-column: 8 / span 5; padding: var(--s-6) var(--s-4); }
+  }
+</style>
+
+<script>
+  // demo: the form never submits (no fake success); real channels are tel:/mailto: next to it
+  document.querySelectorAll<HTMLFormElement>("[data-demo-form]").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
+</script>
